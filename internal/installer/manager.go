@@ -16,6 +16,7 @@ type Manager struct {
 	maxWorkers int
 	progress   chan ProgressUpdate
 	verbose    bool
+	reinstall  map[string]bool
 }
 
 func NewManager(maxWorkers int, opts RunOptions) *Manager {
@@ -26,6 +27,7 @@ func NewManager(maxWorkers int, opts RunOptions) *Manager {
 		maxWorkers: maxWorkers,
 		progress:   make(chan ProgressUpdate, 128),
 		verbose:    opts.Verbose,
+		reinstall:  opts.Reinstall,
 	}
 }
 
@@ -163,11 +165,14 @@ func (m *Manager) Run(ctx context.Context, selected map[string]bool) (Summary, e
 		}
 		m.emit(pkg, StatusRunning, "", "")
 		status, msg, errStr, dur := timed(ctx, m.verbose, func(ctx context.Context) (InstallStatus, string, error) {
-			if err := UseMise(ctx, m.verbose, pkg.MiseName); err != nil {
+			if err := UseMise(ctx, m.verbose, pkg.MiseName, m.reinstall[pkg.Name]); err != nil {
 				return StatusFailed, "", err
 			}
 			return StatusInstalled, "", nil
 		})
+		if errStr != "" {
+			errStr = classifyInstallError(pkg, fmt.Errorf("%s", errStr))
+		}
 		m.emit(pkg, status, msg, errStr)
 		results = append(results, InstallResult{Package: pkg, Status: status, Message: msg, Error: errStr, Duration: dur})
 	}
@@ -289,7 +294,7 @@ func (m *Manager) postInstall(ctx context.Context) []InstallResult {
 	miseTask := config.Package{Name: "Mise runtimes", Type: config.TypeTask, Category: "shell_cli"}
 	m.emit(miseTask, StatusRunning, "", "")
 	st, msg, errStr, dur = timed(ctx, m.verbose, func(ctx context.Context) (InstallStatus, string, error) {
-		if _, err := utils.Run(ctx, m.verbose, 5*time.Second, "mise", "--version"); err != nil {
+		if _, err := utils.Run(ctx, m.verbose, 5*time.Second, brewBin("mise"), "--version"); err != nil {
 			return StatusSkipped, "mise not installed yet", nil
 		}
 		if err := SetupMise(ctx); err != nil {

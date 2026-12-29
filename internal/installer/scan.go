@@ -39,7 +39,7 @@ func ScanInstalledPackages(ctx context.Context, packages []config.Package) (map[
 	miseInstalled := make(map[string][]struct {
 		Installed bool `json:"installed"`
 	})
-	if out, err := utils.Run(ctx, false, 10*time.Second, "mise", "ls", "--installed", "--json"); err == nil {
+	if out, err := utils.Run(ctx, false, 10*time.Second, brewBin("mise"), "ls", "--installed", "--json"); err == nil {
 		_ = json.Unmarshal([]byte(out.Stdout), &miseInstalled)
 	}
 
@@ -68,11 +68,7 @@ func ScanInstalledPackages(ctx context.Context, packages []config.Package) (map[
 			}
 		case config.TypeMise:
 			isInstalled = installed["formula:"+pkg.Name] || installed["cask:"+pkg.Name]
-			names := []string{pkg.MiseName, pkg.Name}
-			if pkg.Name == "pi-coding-agent" {
-				names = append(names, "pi")
-			}
-			for _, name := range names {
+			for _, name := range []string{pkg.MiseName, pkg.Name, pkg.MiseAlias} {
 				for _, version := range miseInstalled[name] {
 					isInstalled = isInstalled || version.Installed
 				}

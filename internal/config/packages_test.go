@@ -28,26 +28,21 @@ func TestNoDuplicatePackages(t *testing.T) {
 
 func TestRequestedPackageSelection(t *testing.T) {
 	selected := DefaultSelection()
-	foundOpenSpec := false
+	catalog := make(map[string]Package)
+	for _, pkg := range AllPackages() {
+		catalog[pkg.Name] = pkg
+	}
 	for _, name := range []string{"autojump", "btop", "flycut"} {
 		if !selected[name] {
 			t.Errorf("%s must be selected by default", name)
 		}
 	}
-	for _, name := range []string{"ncdu", "opencode", "pi-coding-agent", "herdr-app", "monitorcontrol", "gopls", "go-task", "helm", "k3d", "kubernetes-cli", "pre-commit", "grype"} {
-		if selected[name] {
-			t.Errorf("%s must be optional", name)
+	for _, name := range []string{"ncdu", "opencode", "pi-coding-agent", "herdr-app", "monitorcontrol", "gopls", "go-task", "helm", "k3d", "kubernetes-cli", "pre-commit", "grype", "openspec"} {
+		if _, found := catalog[name]; !found || selected[name] {
+			t.Errorf("%s must be in the catalog and off by default", name)
 		}
 	}
-	for _, pkg := range AllPackages() {
-		if pkg.Name == "openspec" {
-			foundOpenSpec = !pkg.Required && !pkg.Default
-		}
-		if pkg.Name == "postgresql@17" {
-			t.Error("PostgreSQL should not be in the catalog")
-		}
-	}
-	if !foundOpenSpec {
-		t.Error("OpenSpec must be an optional package")
+	if _, found := catalog["postgresql@17"]; found {
+		t.Error("PostgreSQL should not be in the catalog")
 	}
 }

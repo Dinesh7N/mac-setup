@@ -21,6 +21,7 @@ type Package struct {
 	Description string
 	Tap         string
 	MiseName    string
+	MiseAlias   string
 }
 
 func AllPackages() []Package {
@@ -93,7 +94,7 @@ func AllPackages() []Package {
 
 		// Go
 		{Name: "gofumpt", Type: TypeFormula, Category: "programming", SubCategory: "go", Default: false, Description: "Stricter gofmt"},
-		{Name: "gopls", Type: TypeFormula, Category: "programming", SubCategory: "go", Default: false, Description: "Go language server"},
+		{Name: "gopls", Type: TypeMise, MiseName: "go:golang.org/x/tools/gopls", Category: "programming", SubCategory: "go", Default: false, Description: "Go language server"},
 		{Name: "golangci-lint", Type: TypeFormula, Category: "programming", SubCategory: "go", Default: false, Description: "Fast linters runner for Go"},
 		{Name: "golang-migrate", Type: TypeFormula, Category: "programming", SubCategory: "go", Default: false, Description: "Database migrations CLI tool"},
 		{Name: "go-task", Type: TypeFormula, Category: "programming", SubCategory: "go", Default: false, Description: "Task runner/build tool that aims to be simpler and easier to use"},
@@ -116,20 +117,20 @@ func AllPackages() []Package {
 		{Name: "trivy", Type: TypeFormula, Category: "devops", Default: false, Description: "Vulnerability scanner for container images, file systems, and Git repos"},
 		{Name: "tfsec", Type: TypeFormula, Category: "devops", Default: false, Description: "Static analysis security scanner for your terraform code"},
 		{Name: "opa", Type: TypeFormula, Category: "devops", Default: false, Description: "Open source, general-purpose policy engine"},
-		{Name: "helm", Type: TypeFormula, Category: "devops", Default: false, Description: "Kubernetes package manager"},
-		{Name: "k3d", Type: TypeFormula, Category: "devops", Default: false, Description: "Run k3s clusters in containers"},
-		{Name: "kubernetes-cli", Type: TypeFormula, Category: "devops", Default: false, Description: "Kubernetes command-line client"},
-		{Name: "pre-commit", Type: TypeFormula, Category: "devops", Default: false, Description: "Git hook manager"},
-		{Name: "grype", Type: TypeFormula, Category: "devops", Default: false, Description: "Vulnerability scanner"},
+		{Name: "helm", Type: TypeMise, MiseName: "aqua:helm/helm", Category: "devops", Default: false, Description: "Kubernetes package manager"},
+		{Name: "k3d", Type: TypeMise, MiseName: "aqua:k3d-io/k3d", Category: "devops", Default: false, Description: "Run k3s clusters in containers"},
+		{Name: "kubernetes-cli", Type: TypeMise, MiseName: "aqua:kubernetes/kubernetes/kubectl", MiseAlias: "kubectl", Category: "devops", Default: false, Description: "Kubernetes command-line client"},
+		{Name: "pre-commit", Type: TypeMise, MiseName: "aqua:pre-commit/pre-commit", Category: "devops", Default: false, Description: "Git hook manager"},
+		{Name: "grype", Type: TypeMise, MiseName: "aqua:anchore/grype", Category: "devops", Default: false, Description: "Vulnerability scanner"},
 
 		// AI
 		{Name: "gemini-cli", Type: TypeFormula, Category: "ai", Default: false, Description: "Interact with Google Gemini AI models from the command-line"},
-		{Name: "claude-code", Type: TypeMise, MiseName: "aqua:anthropics/claude-code", Category: "ai", Default: false, Description: "Terminal-based AI coding assistant"},
+		{Name: "claude-code", Type: TypeMise, MiseName: "aqua:anthropics/claude-code", MiseAlias: "claude", Category: "ai", Default: false, Description: "Terminal-based AI coding assistant"},
 		{Name: "codex", Type: TypeMise, MiseName: "npm:@openai/codex", Category: "ai", Default: false, Description: "OpenAI's coding agent that runs in your terminal"},
 		{Name: "chatgpt", Type: TypeCask, Category: "ai", Default: false, Description: "OpenAI's official ChatGPT desktop app"},
 		{Name: "claude", Type: TypeCask, Category: "ai", Default: false, Description: "Anthropic's official Claude AI desktop app"},
 		{Name: "opencode", Type: TypeMise, MiseName: "github:anomalyco/opencode", Category: "ai", Default: false, Description: "Terminal-based AI coding agent"},
-		{Name: "pi-coding-agent", Type: TypeMise, MiseName: "npm:@earendil-works/pi-coding-agent", Category: "ai", Default: false, Description: "Terminal-based AI coding agent"},
+		{Name: "pi-coding-agent", Type: TypeMise, MiseName: "npm:@earendil-works/pi-coding-agent", MiseAlias: "pi", Category: "ai", Default: false, Description: "Terminal-based AI coding agent"},
 		{Name: "openspec", Type: TypeFormula, Category: "ai", Default: false, Description: "Spec-driven development toolkit for AI coding assistants"},
 
 		// Optional

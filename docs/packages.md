@@ -37,18 +37,18 @@ Reference list of packages used by this repo.
 | `golang-migrate` | `formula` | `programming` | `go` | Database migrations CLI tool | https://formulae.brew.sh/formula/golang-migrate |
 | `golangci-lint` | `formula` | `programming` | `go` | Fast linters runner for Go | https://formulae.brew.sh/formula/golangci-lint |
 | `google-chrome` | `cask` | `browsers` | `` | Web browser | https://formulae.brew.sh/cask/google-chrome |
-| `gopls` | `formula` | `programming` | `go` | Go language server | https://formulae.brew.sh/formula/gopls |
+| `gopls` | `mise: go:golang.org/x/tools/gopls` | `programming` | `go` | Go language server | https://mise.jdx.dev/dev-tools/backends/ |
 | `grep` | `formula` | `shell_cli` | `` | GNU grep, egrep and fgrep | https://formulae.brew.sh/formula/grep |
-| `grype` | `formula` | `devops` | `` | Vulnerability scanner | https://formulae.brew.sh/formula/grype |
-| `helm` | `formula` | `devops` | `` | Kubernetes package manager | https://formulae.brew.sh/formula/helm |
+| `grype` | `mise: aqua:anchore/grype` | `devops` | `` | Vulnerability scanner | https://mise.jdx.dev/dev-tools/backends/ |
+| `helm` | `mise: aqua:helm/helm` | `devops` | `` | Kubernetes package manager | https://mise.jdx.dev/dev-tools/backends/ |
 | `herdr-app` | `cask` | `dev_env` | `` | Herdr desktop application | https://formulae.brew.sh/cask/herdr-app |
 | `htop` | `formula` | `shell_cli` | `` | Improved top (interactive process viewer) | https://formulae.brew.sh/formula/htop |
 | `httpie` | `formula` | `shell_cli` | `` | User-friendly cURL replacement (command-line HTTP client) | https://formulae.brew.sh/formula/httpie |
 | `iterm2` | `cask` | `terminals` | `` | Terminal emulator as alternative to Apple's Terminal app | https://formulae.brew.sh/cask/iterm2 |
 | `jetbrains-toolbox` | `cask` | `editors` | `` | JetBrains tools manager | https://formulae.brew.sh/cask/jetbrains-toolbox |
 | `jq` | `formula` | `shell_cli` | `` | Lightweight and flexible command-line JSON processor | https://formulae.brew.sh/formula/jq |
-| `k3d` | `formula` | `devops` | `` | Run k3s clusters in containers | https://formulae.brew.sh/formula/k3d |
-| `kubernetes-cli` | `formula` | `devops` | `` | Kubernetes command-line client | https://formulae.brew.sh/formula/kubernetes-cli |
+| `k3d` | `mise: aqua:k3d-io/k3d` | `devops` | `` | Run k3s clusters in containers | https://mise.jdx.dev/dev-tools/backends/ |
+| `kubernetes-cli` | `mise: aqua:kubernetes/kubernetes/kubectl` | `devops` | `` | Kubernetes command-line client | https://mise.jdx.dev/dev-tools/backends/ |
 | `mise` | `formula` | `programming` | `others` | Polyglot runtime manager (asdf rust clone) | https://formulae.brew.sh/formula/mise |
 | `monitorcontrol` | `cask` | `productivity` | `` | Control external monitor brightness and volume | https://formulae.brew.sh/cask/monitorcontrol |
 | `ncdu` | `formula` | `shell_cli` | `` | Interactive disk usage analyzer | https://formulae.brew.sh/formula/ncdu |
@@ -61,7 +61,7 @@ Reference list of packages used by this repo.
 | `pi-coding-agent` | `mise: npm:@earendil-works/pi-coding-agent` | `ai` | `` | Terminal-based AI coding agent | https://mise.jdx.dev/dev-tools/backends/ |
 | `poetry` | `formula` | `programming` | `python` | Python package management tool | https://formulae.brew.sh/formula/poetry |
 | `postman` | `cask` | `dev_env` | `` | Collaboration platform for API development | https://formulae.brew.sh/cask/postman |
-| `pre-commit` | `formula` | `devops` | `` | Git hook manager | https://formulae.brew.sh/formula/pre-commit |
+| `pre-commit` | `mise: aqua:pre-commit/pre-commit` | `devops` | `` | Git hook manager | https://mise.jdx.dev/dev-tools/backends/ |
 | `prettier` | `formula` | `programming` | `nodejs` | Code formatter for JavaScript, CSS, JSON, GraphQL, Markdown, YAML | https://formulae.brew.sh/formula/prettier |
 | `pydantic` | `formula` | `programming` | `python` | Data validation using Python type hints | https://formulae.brew.sh/formula/pydantic |
 | `raycast` | `cask` | `productivity` | `` | Control your tools with a few keystrokes | https://formulae.brew.sh/cask/raycast |

@@ -20,12 +20,12 @@ func VerifyCriticalTools(ctx context.Context) []VerifyResult {
 		cmd         []string
 		brewFormula string // If set, try to link via brew if not found
 	}{
-		{name: "brew", cmd: []string{"brew", "--version"}},
+		{name: "brew", cmd: []string{GetBrewExecutable(), "--version"}},
 		{name: "git", cmd: []string{"git", "--version"}},
-		{name: "nvim", cmd: []string{"nvim", "--version"}, brewFormula: "neovim"},
-		{name: "tmux", cmd: []string{"tmux", "-V"}, brewFormula: "tmux"},
-		{name: "mise", cmd: []string{"mise", "--version"}, brewFormula: "mise"},
-		{name: "starship", cmd: []string{"starship", "--version"}, brewFormula: "starship"},
+		{name: "nvim", cmd: []string{brewBin("nvim"), "--version"}, brewFormula: "neovim"},
+		{name: "tmux", cmd: []string{brewBin("tmux"), "-V"}, brewFormula: "tmux"},
+		{name: "mise", cmd: []string{brewBin("mise"), "--version"}, brewFormula: "mise"},
+		{name: "starship", cmd: []string{brewBin("starship"), "--version"}, brewFormula: "starship"},
 	}
 
 	var results []VerifyResult
