@@ -316,7 +316,7 @@ mac-setup/
 │  └── Security: gitleaks, checkov, trivy, tfsec, opa                 │
 │                                                                     │
 │  AI TOOLS (Default: OFF, selectable)                                │
-│  ├── CLI: gemini-cli, claude-code, codex                            │
+│  ├── CLI: gemini-cli, claude-code, codex, opencode, pi, openspec    │
 │  └── Apps: ChatGPT, Claude                                          │
 │                                                                     │
 │  OPTIONAL APPS (Default: OFF, selectable)                           │
@@ -352,8 +352,10 @@ mac-setup/
 | httpie | formula | - | HTTP client |
 | fd | formula | - | Fast, user-friendly find alternative |
 | zoxide | formula | - | Smart directory jumper |
+| autojump | formula | - | Directory jumper |
 | tree | formula | - | Directory tree |
 | htop | formula | - | Process viewer |
+| btop | formula | - | System resource monitor; mise backend is Linux-only |
 | gh | formula | - | GitHub CLI |
 | telnet | formula | - | Network utility |
 | ca-certificates | formula | - | Root certs |
@@ -415,6 +417,7 @@ mac-setup/
 | Package | Type | Default |
 |---------|------|---------|
 | gofumpt | formula | OFF |
+| gopls | mise | OFF |
 | golangci-lint | formula | OFF |
 | golang-migrate | formula | OFF |
 | go-task | formula | OFF |
@@ -443,14 +446,22 @@ mac-setup/
 | trivy | formula | - | OFF |
 | tfsec | formula | - | OFF |
 | opa | formula | - | OFF |
+| helm | mise | - | OFF |
+| k3d | mise | - | OFF |
+| kubernetes-cli | mise | - | OFF |
+| pre-commit | mise | - | OFF |
+| grype | mise | - | OFF |
 
 #### AI Tools
 
 | Package | Type | Default |
 |---------|------|---------|
 | gemini-cli | formula | OFF |
-| claude-code | cask | OFF |
-| codex | cask | OFF |
+| claude-code | mise | OFF |
+| codex | mise | OFF |
+| opencode | mise | OFF |
+| pi-coding-agent | mise | OFF |
+| openspec | formula | OFF |
 | chatgpt | cask | OFF |
 | claude | cask | OFF |
 

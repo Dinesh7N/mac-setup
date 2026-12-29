@@ -20,6 +20,7 @@ A TUI-based onboarding tool for setting up fresh MacBooks. It installs Homebrew,
     *   Currently installing packages shown with spinner
     *   Overall progress bar showing completion percentage
 *   **Dotfile Management**: Automatically configures Zsh, Starship, Neovim (Kickstart), and Tmux/Zellij.
+*   **Coding agents**: OpenCode, Claude Code, Codex, and Pi are optional and installed with mise.
 
 ## Screenshots
 
@@ -63,6 +64,12 @@ See `docs/packages.md` for a browsable list of packages (with links). To regener
 task gen-packages
 ```
 
+Package managers are chosen in the catalog. New CLI tools use mise where their backend supports macOS; Homebrew remains the choice for packages such as `btop`, whose mise backend is Linux-only. A failed mise install is reported rather than retried with Homebrew.
+
+mac-setup normally records mise tools in `~/.config/mise/conf.d/macsetup.toml` (respecting `MISE_CONFIG_DIR` and `XDG_CONFIG_HOME`). Your main mise config takes precedence for matching tool identifiers; different identifiers for the same tool can result in duplicate installations. If you set `MISE_GLOBAL_CONFIG_FILE`, mac-setup uses `mise use --global` to update that file instead.
+
+[`configs/opencode.json`](configs/opencode.json) is an opt-in example. To use it, review it and merge the settings you want into `~/.config/opencode/opencode.json`. The installer does not apply the example.
+
 ## Manual Usage
 
 ### Build from Source
@@ -96,6 +103,17 @@ task build
 # Increase verbosity
 ./bin/macsetup --verbose
 ```
+
+### Install agent skills
+
+From a trusted local checkout, pass the directory containing your skill folders (one `SKILL.md` per folder):
+
+```bash
+./bin/macsetup agent-skills ~/src/my-skills --dry-run
+./bin/macsetup agent-skills ~/src/my-skills
+```
+
+This links the folders into `~/.agents/skills` and skips existing entries. Agents that read the shared directory, such as OpenCode, can then discover them. Keep the checkout in place because the links point to it. To select a subset, use a source directory containing only those skills.
 
 ## Contributing
 

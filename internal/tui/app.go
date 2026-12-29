@@ -443,7 +443,13 @@ func (m Model) startScan() tea.Cmd {
 
 func (m Model) startInstall() tea.Cmd {
 	return func() tea.Msg {
-		manager := installer.NewManager(m.workers, installer.RunOptions{Verbose: m.verbose})
+		reinstall := make(map[string]bool)
+		for _, pkg := range m.packages {
+			if pkg.Type == config.TypeMise && !pkg.Required && m.selected[pkg.Name] && m.installed[pkg.Name] {
+				reinstall[pkg.Name] = true
+			}
+		}
+		manager := installer.NewManager(m.workers, installer.RunOptions{Verbose: m.verbose, Reinstall: reinstall})
 		updates := manager.Progress()
 		done := make(chan installer.Summary, 1)
 		errs := make(chan error, 1)

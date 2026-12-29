@@ -19,10 +19,14 @@ import (
 var brewMutex sync.Mutex
 
 func GetBrewExecutable() string {
-	if path, err := exec.LookPath("brew"); err == nil {
+	return brewBin("brew")
+}
+
+func brewBin(name string) string {
+	if path, err := exec.LookPath(name); err == nil {
 		return path
 	}
-	return "/opt/homebrew/bin/brew"
+	return filepath.Join("/opt/homebrew/bin", name)
 }
 
 func IsBrewInstalled(ctx context.Context, verbose bool) bool {

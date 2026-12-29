@@ -3,6 +3,7 @@ package installer
 import (
 	"context"
 	"fmt"
+	"os"
 
 	"macsetup/internal/config"
 )
@@ -53,9 +54,18 @@ func DryRunPlan(ctx context.Context, selected map[string]bool) []string {
 	lines = append(lines, "  - Oh My Zsh + plugins")
 	lines = append(lines, "  - Neovim config (skip if ~/.config/nvim exists)")
 	lines = append(lines, "  - TPM (tmux plugins)")
-	lines = append(lines, "  - Mise runtimes (node/python/go)")
+	miseTarget := "managed config fragment"
+	if os.Getenv("MISE_GLOBAL_CONFIG_FILE") != "" {
+		miseTarget = "custom global config"
+	}
+	lines = append(lines, fmt.Sprintf("  - Mise runtimes (node/python/go; %s)", miseTarget))
 	lines = append(lines, "  - Write dotfiles (with backups)")
 	lines = append(lines, "  - Configure fzf (skip if already configured)")
+	for _, pkg := range pkgs {
+		if pkg.Type == config.TypeMise {
+			lines = append(lines, fmt.Sprintf("%s (mise): would configure/install %s", pkg.Name, pkg.MiseName))
+		}
+	}
 	return lines
 }
 

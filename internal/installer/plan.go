@@ -20,7 +20,8 @@ type PlanOptions struct {
 }
 
 type RunOptions struct {
-	Verbose bool
+	Verbose   bool
+	Reinstall map[string]bool
 }
 
 func RunInstallPlan(ctx context.Context, selected map[string]bool, maxWorkers int, out io.Writer, opts RunOptions) (Summary, error) {

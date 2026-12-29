@@ -2,6 +2,7 @@ package installer
 
 import (
 	"context"
+	"encoding/json"
 	"strings"
 	"time"
 
@@ -35,6 +36,13 @@ func ScanInstalledPackages(ctx context.Context, packages []config.Package) (map[
 		}
 	}
 
+	miseInstalled := make(map[string][]struct {
+		Installed bool `json:"installed"`
+	})
+	if out, err := utils.Run(ctx, false, 10*time.Second, brewBin("mise"), "ls", "--installed", "--json"); err == nil {
+		_ = json.Unmarshal([]byte(out.Stdout), &miseInstalled)
+	}
+
 	// 2. Check individual packages based on type
 	for _, pkg := range packages {
 		isInstalled := false
@@ -57,6 +65,13 @@ func ScanInstalledPackages(ctx context.Context, packages []config.Package) (map[
 		case config.TypeCask:
 			if installed["cask:"+pkg.Name] {
 				isInstalled = true
+			}
+		case config.TypeMise:
+			isInstalled = installed["formula:"+pkg.Name] || installed["cask:"+pkg.Name]
+			for _, name := range []string{pkg.MiseName, pkg.Name, pkg.MiseAlias} {
+				for _, version := range miseInstalled[name] {
+					isInstalled = isInstalled || version.Installed
+				}
 			}
 		}
 

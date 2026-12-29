@@ -86,6 +86,18 @@ func Execute(version, commit, date string) {
 		},
 	})
 
+	skills := &cobra.Command{
+		Use:   "agent-skills <source-dir>",
+		Short: "Link skills from a local directory into ~/.agents/skills",
+		Args:  cobra.ExactArgs(1),
+		RunE: func(cmd *cobra.Command, args []string) error {
+			dryRun, _ := cmd.Flags().GetBool("dry-run")
+			return installer.InstallSkills(args[0], dryRun, cmd.OutOrStdout())
+		},
+	}
+	skills.Flags().BoolP("dry-run", "n", false, "Preview skill links without making changes")
+	root.AddCommand(skills)
+
 	if err := root.Execute(); err != nil {
 		_, _ = fmt.Fprintln(os.Stderr, "Error:", err)
 		os.Exit(1)
