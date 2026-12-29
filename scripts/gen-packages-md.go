@@ -25,6 +25,8 @@ func main() {
 			rows = append(rows, toRow(pkg, "formula", "https://formulae.brew.sh/formula/"+pkg.Name))
 		case config.TypeCask:
 			rows = append(rows, toRow(pkg, "cask", "https://formulae.brew.sh/cask/"+pkg.Name))
+		case config.TypeMise:
+			rows = append(rows, toRow(pkg, "mise: "+pkg.MiseName, "https://mise.jdx.dev/dev-tools/backends/"))
 		}
 	}
 
@@ -32,7 +34,7 @@ func main() {
 
 	fmt.Println("# Packages")
 	fmt.Println()
-	fmt.Println("Reference list of Homebrew packages used by this repo.")
+	fmt.Println("Reference list of packages used by this repo.")
 	fmt.Println()
 	fmt.Println("| Package | Type | Category | Subcategory | Description | Link |")
 	fmt.Println("|---|---|---|---|---|---|")

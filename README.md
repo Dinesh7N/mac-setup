@@ -20,6 +20,7 @@ A TUI-based onboarding tool for setting up fresh MacBooks. It installs Homebrew,
     *   Currently installing packages shown with spinner
     *   Overall progress bar showing completion percentage
 *   **Dotfile Management**: Automatically configures Zsh, Starship, Neovim (Kickstart), and Tmux/Zellij.
+*   **Coding agents**: OpenCode, Claude Code, Codex, and Pi are optional and installed with mise. mac-setup records its mise tools in `~/.config/mise/conf.d/macsetup.toml`. Your main mise config takes precedence for matching tool identifiers; different identifiers for the same tool can result in duplicate installations.
 
 ## Screenshots
 

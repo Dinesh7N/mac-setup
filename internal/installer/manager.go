@@ -157,6 +157,21 @@ func (m *Manager) Run(ctx context.Context, selected map[string]bool) (Summary, e
 	postResults := m.postInstall(ctx)
 	results = append(results, postResults...)
 
+	for _, pkg := range pkgs {
+		if pkg.Type != config.TypeMise {
+			continue
+		}
+		m.emit(pkg, StatusRunning, "", "")
+		status, msg, errStr, dur := timed(ctx, m.verbose, func(ctx context.Context) (InstallStatus, string, error) {
+			if err := UseMise(ctx, m.verbose, pkg.MiseName); err != nil {
+				return StatusFailed, "", err
+			}
+			return StatusInstalled, "", nil
+		})
+		m.emit(pkg, status, msg, errStr)
+		results = append(results, InstallResult{Package: pkg, Status: status, Message: msg, Error: errStr, Duration: dur})
+	}
+
 	{
 		task := config.Package{Name: "Post-install verification", Type: config.TypeTask, Category: "core", Required: true, Default: true}
 		m.emit(task, StatusRunning, "", "")
